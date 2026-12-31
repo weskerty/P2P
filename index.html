@@ -77,7 +77,7 @@ R.todos({hola:1});</pre></div>
 <tr><td>Voz por cercania o pareja</td><td><code>VZ1</code></td></tr>
 <tr><td>Apodo, amigos y bloqueados</td><td><code>AM_Y</code> <code>AM_F</code> <code>AM_V</code> <code>AM_S</code> <code>AM_C</code> <code>BL_S</code> <code>BL_C</code></td></tr>
 <tr><td>Perfil Nostr sin pedir la clave</td><td><code>PE_P</code> <code>PE_7</code> <code>PE_46</code></td></tr>
-<tr><td>Chat privado e invitaciones</td><td><code>PV1</code> <code>AM_P</code> <code>AM_R</code></td></tr>
+<tr><td>Chat privado e invitaciones</td><td><code>PV1</code> <code>AM_P</code> <code>AM_A</code></td></tr>
 </table></div>
 <p style="margin-top:14px">La guia completa y el codigo estan en <a href="https://github.com/weskerty/P2P">GitHub</a>. Licencia MIT.</p>
 
@@ -85,7 +85,7 @@ R.todos({hola:1});</pre></div>
 <p>Al hablar directo, los que estan en la misma sala pueden ver tu direccion de internet. En algunas redes cerradas dos personas no logran conectarse; si hay una tercera, los mensajes pasan por ella, la voz no.</p>
 </main>
 <script type="module">
-import{RD1,RD_C,VZ1,AM_Y,AM_F,AM_V,AM_T,AM_S,AM_C,AM_P,AM_R,PE_P}from'./1/p2p.js';
+import{RD1,RD_C,VZ1,AM_Y,AM_F,AM_V,AM_T,AM_S,AM_C,AM_P,AM_A,PE_P}from'./1/p2p.js';
 const $=i=>document.getElementById(i),J='demo',G=new Map(),DI=(t,c)=>{const p=document.createElement('p');p.textContent=t;if(c)p.className='s';$('L').append(p);while($('L').childElementCount>80)$('L').firstChild.remove();$('L').scrollTop=1e6;};
 let y=null,ax=null,ri=null;const N=p=>G.get(p)?.n||'Invitado '+p.slice(-4);
 const VZ=VZ1({ctx:()=>{if(!ax){const c=new AudioContext();ax={c,g:c.destination};}ax.c.resume();return ax;},on:()=>{$('B4').textContent=VZ.on?'🔇 Callar':'🎙️ Voz';}});
@@ -95,7 +95,7 @@ const FI=()=>({k:'f',e:AM_F(y,J,R.yo)}),VER=()=>{
 };
 const R=RD1({j:J+'1',max:8,conecta:(p,c)=>VZ.une(p,c),sala:c=>{$('CO').value=c;DI('Estas en la sala '+c,1);VER();},entra:p=>{R.a(p,FI());DI('Entro alguien',1);VER();},sale:p=>{DI(N(p)+' salio',1);G.delete(p);VER();},lleno:()=>DI('Sala llena',1),
   dato(p,d){if(!d||typeof d!=='object')return;if(d.k==='f'){const v=AM_V(d.e,J,p);v?G.set(p,v):G.delete(p);VER();}else if(d.k==='c'&&typeof d.x==='string')DI(N(p)+': '+AM_T(d.x,300));}});
-const QU=async()=>{y=await AM_Y();$('B3').textContent='👤 '+(y?y.n:'Perfil');if(R.sala)R.todos(FI());ri?.fin();ri=await AM_R(m=>{const p=document.createElement('p'),a=document.createElement('a');a.href=m.u;a.textContent='Entrar';a.onclick=()=>setTimeout(()=>location.reload());p.append(m.n+' te invito: '+m.x+' ',a);$('L').append(p);});};
+const QU=async()=>{y=await AM_Y();$('B3').textContent='👤 '+(y?y.n:'Perfil');if(R.sala)R.todos(FI());ri?.fin();ri=await AM_A();};
 const EN=async f=>{$('B1').disabled=$('B2').disabled=true;DI('Buscando',1);try{await f();}catch(e){DI('Error Sala',1);}$('B1').disabled=$('B2').disabled=false;VER();};
 $('B1').onclick=()=>EN(()=>R.jugar());$('B2').onclick=()=>{const c=$('CO').value.trim().toUpperCase();/^[A-Z0-9]{4,8}$/.test(c)?EN(()=>R.entrar(c,c.length===6)):$('CO').focus();};
 $('FM').onsubmit=e=>{e.preventDefault();const x=AM_T($('TX').value,300);if(!x||!R.sala)return;R.todos({k:'c',x});DI('Vos: '+x);$('TX').value='';};

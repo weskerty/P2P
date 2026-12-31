@@ -1,6 +1,6 @@
 /*! P2P - Copyright (c) 2026 Weskerty - LaWiskaPY - MIT */
-import{AM_T,AM_N,AM_G,AM_L,AM_X,PE_7,PE_46,PE_S}from'./Perfil.js';
-import{AM_I}from'./Chat.js';
+import{AM_T,AM_N,AM_G,AM_L,AM_X,BL_C,PE_7,PE_46,PE_S}from'./Perfil.js';
+import{AM_I,AM_R}from'./Chat.js';
 const EL=(t,p,s)=>{const e=Object.assign(document.createElement(t),p);if(s)e.style.cssText=s;return e;},TX=t=>EL('p',{textContent:t},'margin:0;font-size:.85rem;opacity:.8'),CO='display:flex;flex-direction:column;gap:10px';
 export const SL_U1=c=>location.origin+location.pathname+'#'+c;
 export async function SL_Q1(b,u,s){
@@ -43,3 +43,10 @@ export function PE_P(f,cl,no){
   };
   PI();return d;
 }
+export const AM_A=cl=>AM_R(m=>{
+  document.getElementById('p2p-av')?.remove();
+  const d=EL('div',{id:'p2p-av'},'position:fixed;z-index:2147483000;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:calc(100vw - 20px);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px 14px;border-radius:14px;background:#14202a;color:#fff;border:1px solid rgba(255,255,255,.25);font:15px/1.4 system-ui,sans-serif'),
+  B=(t,f,a)=>{const b=EL('button',{type:'button',className:cl||'',textContent:t,onclick:f});if(a)b.setAttribute('aria-label',a);return b;},z=()=>d.remove();
+  d.setAttribute('role','status');d.append(EL('span',{textContent:m.n+': '+m.x},'overflow-wrap:anywhere'),B('Entrar',()=>{const a=location.pathname;location.href=m.u;if(new URL(m.u).pathname===a)location.reload();}),B('🚫',()=>{BL_C(m.p,m.n);z();},'Bloquear'),B('✕',z,'Cerrar'));
+  document.body.append(d);setTimeout(z,25000);
+});

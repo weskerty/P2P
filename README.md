@@ -61,7 +61,7 @@ R.todos({hola:1});
 
 - `c=await PV1({llega(m),desde})`: `m`=`{id,p,yo,n,x,t}`; `c.manda(p,texto)`, `c.fin()`. NIP-17: lo leen otras apps de Nostr.
 - `AM_P(codigo,nombre,claseBoton)`: elemento con QR, enlace e invitar a quienes sigo.
-- `AM_R(f)`: invitaciones que llegan ahora a esta misma web, `{p,n,x,u}`. Con perfil externo no escucha: llegan a su app.
+- `AM_R(f)`: invitaciones que llegan ahora a esta misma web, `{p,n,x,u}`. Con perfil externo no escucha: llegan a su app. `AM_A(claseBoton)` las escucha y las muestra solo (Entrar, bloquear, cerrar); devuelve `{fin()}` o `null`.
 - `PU_CADA(f,ms)` / `PU_FIN(i)`: `setInterval` que no se frena con la pestana oculta.
 
 ## Cambiar la libreria
