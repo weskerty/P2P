@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P2P: salas, voz y chat entre navegadores</title>
+<meta name="description" content="Libreria libre de un solo archivo para juegos y apps web: salas, busqueda de partidas, voz, amigos, chat privado y perfil Nostr, sin servidor propio.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>">
+<style>
+:root{--f:#0f1417;--c:#182126;--t:#e8eef0;--s:#9fb0b7;--l:#2b3940;--a:#4cc38a;--at:#06291a}
+@media(prefers-color-scheme:light){:root{--f:#f6f8f7;--c:#fff;--t:#16211c;--s:#56665f;--l:#d8e0dc;--a:#0c7a4b;--at:#fff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--f);color:var(--t);font:16px/1.55 system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 18px 60px}
+h1{font-size:34px;line-height:1.15;margin:0 0 8px;text-wrap:balance}
+h2{font-size:21px;margin:38px 0 10px}
+p{margin:0 0 12px;max-width:68ch}
+.s{color:var(--s)}
+a{color:var(--a)}
+.C{background:var(--c);border:1px solid var(--l);border-radius:14px;padding:16px}
+.D{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
+@media(max-width:680px){.D{grid-template-columns:minmax(0,1fr)}}
+.F{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.F input{flex:1;min-width:120px}
+button,input{font:inherit;min-height:42px;border-radius:9px;border:1px solid var(--l);background:var(--f);color:inherit;padding:6px 14px}
+button{cursor:pointer}button:disabled{opacity:.55;cursor:default}
+button.P{background:var(--a);color:var(--at);border-color:transparent;font-weight:650}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+#L{height:210px;overflow:auto;margin:12px 0;padding:10px;border-radius:9px;background:var(--f);overflow-wrap:anywhere}
+#L p{margin:0 0 4px;max-width:none}#L .s{font-size:14px}
+#G{list-style:none;margin:10px 0 0;padding:0}#G li{display:flex;gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--l)}
+#G span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#G button{min-height:34px;padding:2px 10px}
+pre{margin:0;overflow:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.T{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:8px 10px 8px 0;border-top:1px solid var(--l);vertical-align:top}th{border:0;color:var(--s);font-weight:600}
+code{font:14px ui-monospace,Menlo,Consolas,monospace}
+</style>
+</head>
+<body>
+<main>
+<h1>Salas, voz y chat entre navegadores</h1>
+<p>Una libreria libre, en un solo archivo, para que un juego o una app web se conecte de persona a persona. No hace falta servidor propio, cuenta ni instalar nada.</p>
+<p class="s">Los navegadores se encuentran por servidores publicos de Nostr y despues hablan directo entre ellos, cifrado.</p>
+
+<h2>Probala aca</h2>
+<div class="D">
+<section class="C">
+<div class="F"><button class="P" id="B1">Entrar a una sala</button><input id="CO" maxlength="8" placeholder="Codigo" aria-label="Codigo de sala" autocomplete="off"><button id="B2">Unirme</button></div>
+<div id="L" role="log" aria-live="polite"><p class="s">Abri esta pagina en otro celular o pestana y toca lo mismo.</p></div>
+<form class="F" id="FM"><input id="TX" maxlength="300" placeholder="Mensaje" aria-label="Mensaje" autocomplete="off"><button>Enviar</button></form>
+</section>
+<section class="C">
+<div class="F"><button id="B3">👤 Perfil</button><button id="B4" disabled>🎙️ Voz</button><button id="B5" disabled>✉️ Invitar</button></div>
+<div id="PA" style="margin-top:12px"></div>
+<ul id="G"></ul>
+</section>
+</div>
+
+<h2>Como se usa</h2>
+<div class="C"><pre>import{RD1}from'https://git.cheagana.com/P2P/1/p2p.js';
+
+const R=RD1({
+  j:'mi-juego-1',
+  max:8,
+  entra:p=>console.log('entro',p),
+  sale:p=>console.log('salio',p),
+  dato:(p,d)=>console.log(p,d)
+});
+await R.jugar();
+R.todos({hola:1});</pre></div>
+<p style="margin-top:12px">La direccion siempre trae lo ultimo. Si algun dia cambia algo que rompa los juegos, sale en <code>/2/</code> y <code>/1/</code> sigue igual.</p>
+
+<h2>Que trae</h2>
+<div class="T"><table>
+<tr><th>Para</th><th>Funciones</th></tr>
+<tr><td>Salas y partidas abiertas</td><td><code>RD1</code> <code>RD_C</code> <code>RD_T</code></td></tr>
+<tr><td>Voz por cercania o pareja</td><td><code>VZ1</code></td></tr>
+<tr><td>Apodo, amigos y bloqueados</td><td><code>AM_Y</code> <code>AM_F</code> <code>AM_V</code> <code>AM_S</code> <code>AM_C</code> <code>BL_S</code> <code>BL_C</code></td></tr>
+<tr><td>Perfil Nostr sin pedir la clave</td><td><code>PE_P</code> <code>PE_7</code> <code>PE_46</code></td></tr>
+<tr><td>Chat privado e invitaciones</td><td><code>PV1</code> <code>AM_P</code> <code>AM_R</code></td></tr>
+</table></div>
+<p style="margin-top:14px">La guia completa y el codigo estan en <a href="https://github.com/weskerty/P2P">GitHub</a>. Licencia MIT.</p>
+
+<h2>Que tener en cuenta</h2>
+<p>Al hablar directo, los que estan en la misma sala pueden ver tu direccion de internet. En algunas redes cerradas dos personas no logran conectarse; si hay una tercera, los mensajes pasan por ella, la voz no.</p>
+</main>
+<script type="module">
+import{RD1,RD_C,VZ1,AM_Y,AM_F,AM_V,AM_T,AM_S,AM_C,AM_P,AM_R,PE_P}from'./1/p2p.js';
+const $=i=>document.getElementById(i),J='demo',G=new Map(),DI=(t,c)=>{const p=document.createElement('p');p.textContent=t;if(c)p.className='s';$('L').append(p);while($('L').childElementCount>80)$('L').firstChild.remove();$('L').scrollTop=1e6;};
+let y=null,ax=null,ri=null;const N=p=>G.get(p)?.n||'Invitado '+p.slice(-4);
+const VZ=VZ1({ctx:()=>{if(!ax){const c=new AudioContext();ax={c,g:c.destination};}ax.c.resume();return ax;},on:()=>{$('B4').textContent=VZ.on?'🔇 Callar':'🎙️ Voz';}});
+const FI=()=>({k:'f',e:AM_F(y,J,R.yo)}),VER=()=>{
+  $('G').replaceChildren(...R.gente.map(g=>{const l=document.createElement('li'),s=document.createElement('span'),x=G.get(g.id);s.textContent=(VZ.habla(g.id)?'🔊 ':'')+N(g.id)+(g.directo?'':' (por otro)')+(g.ms?' '+g.ms+' ms':'');l.append(s);if(x){const b=document.createElement('button');b.textContent=AM_S(x.p)?'Siguiendo':'Seguir';b.onclick=()=>{AM_C(x.p,x.n);VER();};l.append(b);}return l;}));
+  $('B4').disabled=$('B5').disabled=!R.sala;
+};
+const R=RD1({j:J+'1',max:8,conecta:(p,c)=>VZ.une(p,c),sala:c=>{$('CO').value=c;DI('Estas en la sala '+c,1);VER();},entra:p=>{R.a(p,FI());DI('Entro alguien',1);VER();},sale:p=>{DI(N(p)+' salio',1);G.delete(p);VER();},lleno:()=>DI('Sala llena',1),
+  dato(p,d){if(!d||typeof d!=='object')return;if(d.k==='f'){const v=AM_V(d.e,J,p);v?G.set(p,v):G.delete(p);VER();}else if(d.k==='c'&&typeof d.x==='string')DI(N(p)+': '+AM_T(d.x,300));}});
+const QU=async()=>{y=await AM_Y();$('B3').textContent='👤 '+(y?y.n:'Perfil');if(R.sala)R.todos(FI());ri?.fin();ri=await AM_R(m=>{const p=document.createElement('p'),a=document.createElement('a');a.href=m.u;a.textContent='Entrar';a.onclick=()=>setTimeout(()=>location.reload());p.append(m.n+' te invito: '+m.x+' ',a);$('L').append(p);});};
+const EN=async f=>{$('B1').disabled=$('B2').disabled=true;DI('Buscando',1);try{await f();}catch(e){DI('Error Sala',1);}$('B1').disabled=$('B2').disabled=false;VER();};
+$('B1').onclick=()=>EN(()=>R.jugar());$('B2').onclick=()=>{const c=$('CO').value.trim().toUpperCase();/^[A-Z0-9]{4,8}$/.test(c)?EN(()=>R.entrar(c,c.length===6)):$('CO').focus();};
+$('FM').onsubmit=e=>{e.preventDefault();const x=AM_T($('TX').value,300);if(!x||!R.sala)return;R.todos({k:'c',x});DI('Vos: '+x);$('TX').value='';};
+$('B3').onclick=()=>$('PA').replaceChildren(...($('PA').firstChild?[]:[PE_P(async()=>{$('PA').replaceChildren();await QU();},'','P2P')]));
+$('B4').onclick=async()=>{if(VZ.on)VZ.calla();else if(await VZ.abre()===false)DI('Error Microfono',1);};
+$('B5').onclick=()=>$('PA').replaceChildren(...($('PA').firstChild?[]:[AM_P(R.sala,'P2P')]));
+setInterval(()=>{if(R.sala){R.gente.forEach(g=>VZ.lugar(g.id,0,0,0));VER();}},400);
+await QU();const c=location.hash.slice(1);if(/^[A-Z0-9]{4,8}$/.test(c))EN(()=>R.entrar(c,c.length===6));
+window.DE={R,VZ,G,y:()=>y};
+</script>
+</body>
+</html>

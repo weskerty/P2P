@@ -1,0 +1,30 @@
+import{registerHooks}from'node:module';
+let T=1e12,id=0,mal=0;const CO=[],real=setTimeout;
+Date.now=()=>T;performance.now=()=>T;globalThis.addEventListener=globalThis.removeEventListener=()=>{};globalThis.Worker=undefined;
+globalThis.setTimeout=(f,d=0,...a)=>{CO.push({i:++id,t:T+d,f:()=>f(...a)});return id;};
+globalThis.setInterval=(f,d)=>{CO.push({i:++id,t:T+d,d,f});return id;};
+globalThis.clearInterval=globalThis.clearTimeout=i=>{const k=CO.findIndex(c=>c.i===i);if(k>=0)CO.splice(k,1);};
+const CORRE=async ms=>{const F=T+ms;while(T<F){T+=50;for(;;){const k=CO.findIndex(c=>c.t<=T);if(k<0)break;const c=CO[k];if(c.d)c.t+=c.d;else CO.splice(k,1);c.f();}await new Promise(r=>real(r,0));}};
+const NU=globalThis.NU={of:new Map(),li:new Set(),t:new Map(),no:new Set(),n:0};
+const MO=`const N=globalThis.NU,L=(f,d=80)=>setTimeout(f,d);export const SL_MS=()=>Date.now(),SL_NW=()=>Date.now()/1000|0,SL_PV=['x'],SL_N1=async()=>({dec:x=>x}),SL_K1=async(n,k)=>({q:k,p:k}),SL_W1=(n,q,p,c)=>({p,content:c});
+export function SL1(o){const me=(++N.n*7919%997+1000+''+(100+N.n)).padEnd(64,'0'),y={me,o,c:''},H=new Map(),AV=()=>{for(const z of N.of.values())if(z.c)L(()=>z.o.on([...N.of.values()].filter(q=>q!==z&&q.c===z.c).map(q=>({pid:q.me}))));};N.of.set(me,y);
+return{me,P:{o:()=>1,h:k=>H.has(k),s:(k,_,f,cb)=>{const e={p:f()[0]['#p'][0],cb,me};H.set(k,e);N.li.add(e);},p:e=>N.li.forEach(l=>l.p===e.p&&l.me!==me&&L(()=>N.li.has(l)&&l.cb(e)))},
+async join(c){y.c=c;AV();},leave(){y.c='';AV();},tx(p,d){const z=N.of.get(p),k=[me,p].sort().join();if(!N.no.has(k))L(()=>z?.c===y.c&&z.o.m(me,d));},fin(){N.of.delete(me);H.forEach(e=>N.li.delete(e));}};}
+export function SL_P1(i,tx,peer){const h={},c={peer,open:false,pc:{createDataChannel:()=>({readyState:'open',bufferedAmount:0,send(b){const o=c.o,u=new Uint8Array(b).slice().buffer;if(c.open)L(()=>o?.fr?.onmessage({data:u}));}})},on:(k,f)=>h[k]=f,ab(o){c.o=o;c.open=true;h.open?.();},send(d){const o=c.o;if(c.open)L(()=>o.h_.data?.(JSON.parse(JSON.stringify(d))));},close(){if(c.x)return;c.x=1;c.open=false;h.close?.();const o=c.o;if(o)L(()=>o.close());},signal(d){if(d.type==='offer'){N.t.set(d.k,c);tx({type:'answer',k:d.k});}else if(d.type==='answer'){const o=N.t.get(d.k);c.ab(o);o.ab(c);}}};c.h_=h;if(i){const k=Math.random();L(()=>{N.t.set('i'+k,c);tx({type:'offer',k});});}return c;}`;
+registerHooks({resolve(s,c,n){return s==='./Salas.js'?{url:'mock:salas',shortCircuit:true}:n(s,c);},load(u,c,n){return u==='mock:salas'?{format:'module',source:MO,shortCircuit:true}:n(u,c);}});
+const{RD1,RD_PU}=await import('../src/Red.js');
+const J=(n,o={})=>{const j={n,av:[],d:[],r:[],en:new Set()};j.R=RD1({j:'t',max:o.max||8,...o,entra:p=>j.en.add(p),sale:p=>j.en.delete(p),dato:(p,d)=>j.d.push([p,d]),rapido:(p,b)=>j.r.push([p,...b]),lleno:()=>{j.av.push('llena');if(!o.queda)j.R.jugar();}});return j;};
+const JU=(...l)=>new Set(l.map(j=>j.R.sala)).size===1&&l.every(j=>j.R.gente.length===l.length-1&&j.en.size===l.length-1),SI=(n,x,...l)=>{if(!x)mal++;console.log(x?'bien':'MAL ',n,x?'':l.map(j=>j.n+':'+j.R.sala+'/'+(j.R.gente.length+1)).join(' '));};
+const A=J('A'),B=J('B');A.R.jugar();await CORRE(4000);A.R.fija();const c=A.R.sala;B.R.jugar();await CORRE(4000);SI('sola y compartida: llega otra y no se mueve',JU(A,B)&&A.R.sala===c&&RD_PU(c),A,B);
+SI('uno solo manda',[A,B].filter(j=>j.R.host).length===1);A.R.todos({k:1});B.R.a(A.R.yo,{k:2});A.R.rapido(new Uint8Array([7,8]));await CORRE(500);SI('mensajes',B.d.some(([p,d])=>p===A.R.yo&&d.k===1)&&A.d.some(([p,d])=>p===B.R.yo&&d.k===2)&&B.r.some(r=>r[0]===A.R.yo&&r[1]===7&&r[2]===8));
+const C=J('C');C.R.entrar(c,RD_PU(c));await CORRE(6000);SI('por enlace',JU(A,B,C),A,B,C);
+A.R.fin();B.R.fin();await CORRE(9000);const D=J('D');D.R.jugar();await CORRE(9000);SI('se fue quien la abrio',JU(C,D),C,D);
+C.R.fin();D.R.fin();await CORRE(1000);const E=J('E'),F=J('F');E.R.jugar();F.R.jugar();await CORRE(45000);SI('dos solas a la vez se juntan',JU(E,F),E,F);E.R.fin();F.R.fin();await CORRE(1000);
+const G=J('G',{max:2}),H=J('H',{max:2}),I=J('I',{max:2});G.R.jugar();await CORRE(4000);G.R.fija();H.R.entrar(G.R.sala,true);await CORRE(5000);I.R.entrar(G.R.sala,true);await CORRE(15000);SI('llena',JU(G,H)&&I.av.includes('llena')&&I.R.sala!==G.R.sala,G,H,I);for(const j of[G,H,I])j.R.fin();await CORRE(1000);
+const K=J('K'),L=J('L'),M=J('M');NU.no.add([K.R.yo,L.R.yo].sort().join());for(const j of[K,L,M])j.R.entrar('PRIV',false,j===K);await CORRE(12000);SI('dos que no se conectan se ven por un tercero',JU(K,L,M)&&!K.R.gente.find(p=>p.id===L.R.yo).directo,K,L,M);
+K.d.length=L.r.length=0;L.R.a(K.R.yo,{k:3});K.R.rapido(new Uint8Array([9]));await CORRE(600);SI('mensajes por el tercero',K.d.some(([p,d])=>p===L.R.yo&&d.k===3)&&L.r.some(r=>r[0]===K.R.yo&&r[1]===9));
+const O=J('O',{bl:p=>p===M.R.yo,queda:1});O.R.entrar('PRIV');await CORRE(9000);SI('bloqueado no se conecta directo',!O.R.gente.some(p=>p.id===M.R.yo&&p.directo));for(const j of[K,L,M,O])j.R.fin();await CORRE(1000);
+const V=J('V',{v:'1'}),W=J('W',{v:'2'});V.R.jugar();W.R.jugar();await CORRE(20000);SI('versiones distintas no se mezclan',V.R.sala!==W.R.sala);
+const X=J('X'),Y=J('Y');X.R.entrar('ROTA',false,true);Y.R.entrar('ROTA');await CORRE(4000);for(const c of X.R._c.values()){const h=c.h_.data;for(const b of[null,1,'x',[],{},{$v:1},{$v:[1,{},'z']},{$t:{}},{$t:'__proto__'},{$f:'x',$d:1},{$q:'x'}])h(b);for(const b of[[],[1],[2,1,1,1,1,1,1,1,1],[1,0,0,0,0,0,0,0,0,5],[9]])c.fr.onmessage({data:new Uint8Array(b).buffer});}await CORRE(4000);SI('mensajes malos no rompen',JU(X,Y),X,Y);
+X.R.salir();await CORRE(6000);SI('salir y volver',Y.R.gente.length===0);X.R.entrar('ROTA');await CORRE(6000);SI('volvio',JU(X,Y),X,Y);
+console.log(mal?'MAL '+mal:'todo bien');process.exit(mal?1:0);

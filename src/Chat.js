@@ -1,0 +1,39 @@
+/*! P2P - Copyright (c) 2026 Weskerty - LaWiskaPY - MIT */
+import{SL_N as N,SL_R1,SL_PV,SL_NW as NW,SL_MS}from'./Salas.js';
+import{AM_Y,AM_T,AM_N,BL_S,PE_F,PE_B}from'./Perfil.js';
+const IH=/^[0-9a-f]{64}$/,TG=(r,k)=>r.tags.find(t=>Array.isArray(t)&&t[0]===k)?.[1],RP=new Map(),DI=2592000;
+const RE=p=>{if(!RP.has(p))RP.set(p,PE_B(SL_PV,[{kinds:[10050],authors:[p]}],3000).then(l=>[...new Set([...SL_PV,...(l[0]?.tags||[]).filter(t=>t[0]==='relay'&&/^wss:\/\/[\w.:/-]+$/.test(t[1])).slice(0,4).map(t=>t[1].slice(6).replace(/\/$/,''))])]));return RP.get(p);};
+export async function PV1(o){
+  const y=await AM_Y();if(!y)return null;
+  o=o||{};const F=PE_F(y),P=SL_R1(),VI=new Set(),ds=NW()-(o.desde||0);
+  const GW=async(r,p)=>{
+    const q={kind:13,created_at:NW()-(Math.random()*172800|0),tags:[],content:await F.enc(p,JSON.stringify(r))},s=await F.sign(q),e=N.generateSecretKey();
+    return N.finalizeEvent({kind:1059,created_at:NW(),tags:[['p',p],['expiration',String(NW()+DI)]],content:N.enc(JSON.stringify(s),N.ck(e,p))},e);
+  };
+  const IN=async v=>{
+    if(VI.has(v.id))return;VI.add(v.id);if(!N.verifyEvent(v))return;
+    let s,r;try{s=JSON.parse(await F.dec(v.pubkey,v.content));if(s.kind!==13||!N.verifyEvent(s))return;r=JSON.parse(await F.dec(s.pubkey,s.content));}catch(e){return;}
+    if(!r||r.kind!==14||r.pubkey!==s.pubkey||typeof r.content!=='string'||!Array.isArray(r.tags)||!(r.created_at>=ds))return;
+    const yo=r.pubkey===F.p,p=yo?TG(r,'p'):r.pubkey,id=N.getEventHash(r);if(!IH.test(p||'')||VI.has(id)||BL_S(p))return;VI.add(id);
+    o.llega({id,p,yo,n:yo?AM_N():AM_T(TG(r,'n'),24)||'anon',x:r.content.slice(0,4000),t:Math.min(r.created_at,NW())});
+  };
+  if(o.llega)P.s('pv',SL_PV,()=>[{kinds:[1059],'#p':[F.p],since:ds-(o.atras??172800),limit:o.tope||200}],v=>{IN(v).catch(()=>{});});
+  return{p:F.p,
+    async manda(p,x){
+      if(!IH.test(p))return false;
+      const t=SL_MS(),r={kind:14,created_at:t/1000|0,tags:[['p',p],['n',y.n],['ms',String(t%1000|0)]],content:String(x).slice(0,4000),pubkey:F.p};r.id=N.getEventHash(r);VI.add(r.id);
+      const[v,u]=await Promise.all([GW(r,p),RE(p)]),k=await new Promise(z=>P.p(v,u,s=>z(s===1)));
+      if(k&&p!==F.p&&!o.sincopia)GW(r,F.p).then(v=>P.p(v,SL_PV,()=>{})).catch(()=>{});return k;
+    },
+    fin(){setTimeout(()=>{P.fin();F.fin();},3000);}
+  };
+}
+export async function AM_I(p,x){const c=await PV1({sincopia:1});if(!c)return false;try{return await c.manda(p,x);}finally{c.fin();}}
+export async function AM_R(f){
+  const y=await AM_Y();if(!y||y.x)return null;const L=new Map();
+  return PV1({desde:900,atras:0,tope:20,llega(m){
+    if(m.yo)return;let u;try{u=new URL(/https?:\/\/\S+/.exec(m.x)[0]);}catch(e){return;}
+    const t=Date.now();if(u.origin!==location.origin||!/^#[A-Z0-9]{4,8}$/.test(u.hash)||t-(L.get(m.p)||-1e9)<20000)return;L.set(m.p,t);
+    f({p:m.p,n:m.n,x:AM_T(m.x.replace(/https?:\/\/\S+/,'').replace(/:\s*$/,''),80),u:u.origin+u.pathname+u.hash});
+  }});
+}
