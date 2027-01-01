@@ -26,6 +26,16 @@ const PER=(s,n,c)=>{const l=[N.finalizeEvent({kind:0,created_at:NW(),tags:[],con
   const E=await L('e');E.AM_G('Malo');await E.AM_I(yb.p,'🎮 Ven: https://malo.ejemplo/#ABCDEF');await E.AM_I(yb.p,'javascript:alert(1)#ABCDEF');await ES(400);SI('invitacion a otra web se ignora',I.length===1);cb.fin();bb.fin();ri.fin();
   const F=await L('f');globalThis.nostr={getPublicKey:async()=>p,signEvent:async e=>N.finalizeEvent({...e},am)};SI('extension que firma con otra cuenta',await F.PE_7().then(()=>0,e=>/distinto/.test(e.message))&&!F.AM_X());delete globalThis.nostr;
 }
+{
+  const M=await L('m'),O=await L('o');M.AM_G('Mara');O.AM_G('Omar');const ym=await M.AM_Y(),yo=await O.AM_Y(),G=[],H=[],X=[];
+  const P=O.SL_R1(),cm=await M.PV1({local:1,senal:x=>G.push(x)}),co=await O.PV1({local:1,P,archivos:1,llega:x=>H.push(x),senal:x=>X.push(x)});
+  SI('senal sale',await co.senal(ym.p,{k:'q',a:1}));SI('senal llega firmada',await HASTA(()=>G.find(x=>x.p===yo.p&&x.d.k==='q'&&x.d.a===1)));SI('senal no se guarda',!EV.some(x=>x.v.kind===21059));
+  const f={u:'https://archivos.ejemplo/a.bin',m:'audio/mp4',k:'a'.repeat(64),v:'b'.repeat(24),x:'c'.repeat(64),s:10};
+  SI('archivo sale',await cm.manda(yo.p,'',f));SI('archivo llega',await HASTA(()=>H.find(x=>x.f?.u===f.u&&x.f.k===f.k&&x.f.m===f.m&&x.x==='')));
+  await cm.manda(yo.p,'',{...f,u:'javascript:alert(1)'});await cm.manda(yo.p,'hola');SI('texto llega',await HASTA(()=>H.find(x=>x.x==='hola')));SI('archivo con enlace raro no llega',H.length===2);
+  co.fin();await ES(50);await cm.senal(yo.p,{k:'f'},600);const c2=await O.PV1({local:1,desde:600,senal:x=>X.push(x)});SI('senal guardada llega al volver',await HASTA(()=>X.find(x=>x.d.k==='f')));
+  O.BL_C(ym.p,'x');await cm.senal(yo.p,{k:'z'});await ES(200);SI('senal de bloqueado no llega',!X.some(x=>x.d.k==='z'));cm.fin();c2.fin();P.fin();
+}
 const FIRMA=(s,o={})=>{
   const b=N.generateSecretKey(),bp=N.getPublicKey(b),w=new WebSocket('wss://relay.primal.net');
   const R=(p,d)=>w.send(JSON.stringify(['EVENT',N.finalizeEvent({kind:24133,created_at:NW(),tags:[['p',p]],content:N.enc(JSON.stringify(d),N.ck(b,p))},b)]));

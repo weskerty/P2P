@@ -60,6 +60,9 @@ R.todos({hola:1});
 ## Chat privado e invitaciones
 
 - `c=await PV1({llega(m),desde})`: `m`=`{id,p,yo,n,x,t}`; `c.manda(p,texto)`, `c.fin()`. NIP-17: lo leen otras apps de Nostr.
+- Opciones de `PV1`: `local` (la llave de este navegador aunque haya perfil externo: no pide permiso a la app en cada mensaje), `P` (usar una conexion `SL_R1()` ya abierta), `atras`, `tope`, `archivos` (los recibe en `m.f`).
+- Archivos: `c.manda(p,'',{u,m,k,v,x,s})` = enlace, tipo, clave y nonce AES-GCM en hexadecimal, huella y tamano. Subirlo cifrado queda a cargo de la web.
+- Senales: `c.senal(p,obj,segundos)` -> `true` si algun servidor la recibio; llegan por `senal({p,d,t})`. Cifradas igual que el chat y firmadas por quien manda. `segundos` 0 = no se guarda (posiciones, timbres); con un numero queda guardada ese tiempo y llega aunque el otro este desconectado.
 - `AM_P(codigo,nombre,claseBoton)`: elemento con QR, enlace e invitar a quienes sigo.
 - `AM_R(f)`: invitaciones que llegan ahora a esta misma web, `{p,n,x,u}`. Con perfil externo no escucha: llegan a su app. `AM_A(claseBoton)` las escucha y las muestra solo (Entrar, bloquear, cerrar); devuelve `{fin()}` o `null`.
 - `PU_CADA(f,ms)` / `PU_FIN(i)`: `setInterval` que no se frena con la pestana oculta.

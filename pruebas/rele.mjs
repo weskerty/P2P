@@ -1,5 +1,5 @@
 export const EV=[],SO=new Set(),MAL=[];let id=0;
-const VA=(f,e)=>(!f.kinds||f.kinds.includes(e.kind))&&(!f.authors||f.authors.includes(e.pubkey))&&(!f.ids||f.ids.includes(e.id))&&(!f.since||e.created_at>=f.since)&&(!f['#p']||e.tags.some(t=>t[0]==='p'&&f['#p'].includes(t[1])));
+const VA=(f,e)=>(!f.kinds||f.kinds.includes(e.kind))&&(!f.authors||f.authors.includes(e.pubkey))&&(!f.ids||f.ids.includes(e.id))&&(!f.since||e.created_at>=f.since)&&(!f['#t']||e.tags.some(t=>t[0]==='t'&&f['#t'].includes(t[1])))&&(!f['#p']||e.tags.some(t=>t[0]==='p'&&f['#p'].includes(t[1])));
 globalThis.WebSocket=class{
   constructor(u){this.u=u;this.S=new Map();this.i=++id;SO.add(this);setTimeout(()=>{if(MAL.some(m=>u.includes(m)))return this.close();this.a=1;this.onopen?.();},5);}
   da(m){setTimeout(()=>this.a&&this.onmessage?.({data:JSON.stringify(m)}),2);}
